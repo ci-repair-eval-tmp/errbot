@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
 
@@ -72,5 +72,5 @@ jobs:
         tox -e docs
 
 env:
-  PIP_INDEX_URL: http://localhost:8629/2023-10-30
-  UV_INDEX_URL: http://localhost:8629/2023-10-30
+  PIP_INDEX_URL: http://localhost:8629/2023-10-29
+  UV_INDEX_URL: http://localhost:8629/2023-10-29
