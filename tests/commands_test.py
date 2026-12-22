@@ -112,10 +112,7 @@ def test_plugin_cycle(testbot):
     ]
 
     for plugin in plugins:
-        testbot.assertInCommand(
-            f"!repos install {plugin}",
-            f"Installing {plugin}..."
-        ),
+        testbot.assertInCommand(f"!repos install {plugin}", f"Installing {plugin}...")
         assert (
             "A new plugin repository has been installed correctly from errbotio/err-helloworld"
             in testbot.pop_message(timeout=60)
@@ -171,7 +168,8 @@ def test_broken_plugin(testbot):
         assert (
             "Error: Broken failed to activate: "
             "'NoneType' object has no attribute 'is_activated'"
-        ) in testbot.pop_message()
+            in testbot.pop_message()
+        )
         assert "Plugins reloaded." in testbot.pop_message()
     finally:
         rmtree(tempd)
